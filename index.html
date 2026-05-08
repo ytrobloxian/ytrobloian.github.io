@@ -1,4 +1,4 @@
-```html
+```html id="k63x3m"
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,12 +18,10 @@
 
 :root{
     --bg:#070b14;
-    --bg2:#111827;
     --panel:rgba(20,24,35,.78);
     --border:rgba(255,255,255,.06);
     --text:#f3f4f6;
     --muted:#9ca3af;
-    --accent:#ffffff;
 }
 
 *{
@@ -42,53 +40,23 @@ body,html{
     color:var(--text);
 }
 
-/* FAST ANIMATIONS */
+/* FAST ANIMS */
 
 button,
 .panel,
 .nav-btn,
 .card,
-.msg,
-.hero{
+.msg{
     transition:.18s;
 }
 
-/* LOADER */
-
-#loader{
-    position:fixed;
-    inset:0;
-    background:#070b14;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    flex-direction:column;
-    gap:20px;
-    z-index:999999;
-}
-
-.ring{
-    width:70px;
-    height:70px;
-    border-radius:50%;
-    border:4px solid rgba(255,255,255,.08);
-    border-top:4px solid white;
-    animation:spin 1s linear infinite;
-}
-
-@keyframes spin{
-    to{
-        transform:rotate(360deg);
-    }
-}
-
-/* BG EFFECTS */
+/* BACKGROUND */
 
 .glow{
     position:fixed;
     border-radius:50%;
     filter:blur(120px);
-    opacity:.18;
+    opacity:.16;
     z-index:-1;
 }
 
@@ -103,7 +71,7 @@ button,
 .g2{
     width:350px;
     height:350px;
-    background:#ffffff;
+    background:white;
     bottom:-150px;
     left:-120px;
 }
@@ -129,7 +97,7 @@ button,
 }
 
 .auth-title{
-    font-size:55px;
+    font-size:58px;
     font-weight:900;
     margin-bottom:10px;
 }
@@ -412,14 +380,7 @@ iframe{
 
 <body>
 
-<!-- LOADER -->
-
-<div id="loader">
-    <div class="ring"></div>
-    <h1>BUZZY</h1>
-</div>
-
-<!-- BACKGROUND -->
+<!-- BG -->
 
 <div class="glow g1"></div>
 <div class="glow g2"></div>
@@ -433,11 +394,14 @@ iframe{
 <div class="auth-title">BUZZY</div>
 
 <div class="auth-sub">
-The next generation social launcher.
+Fast. Social. Futuristic.
 </div>
 
 <input id="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
+
+<input id="password"
+type="password"
+placeholder="Password">
 
 <button class="btn" onclick="signup()">
 Create Account
@@ -460,30 +424,36 @@ Login
 <div class="logo">BUZZY</div>
 
 <div class="online" id="onlineText">
-Connecting...
+Offline
 </div>
 
-<button class="nav-btn active" onclick="openPage('home',this)">
+<button class="nav-btn active"
+onclick="openPage('home',this)">
 🏠 Home
 </button>
 
-<button class="nav-btn" onclick="openPage('games',this)">
+<button class="nav-btn"
+onclick="openPage('games',this)">
 🎮 Games
 </button>
 
-<button class="nav-btn" onclick="openPage('browser',this)">
+<button class="nav-btn"
+onclick="openPage('browser',this)">
 🌐 Browse
 </button>
 
-<button class="nav-btn" onclick="openPage('ai',this)">
+<button class="nav-btn"
+onclick="openPage('ai',this)">
 🤖 AI
 </button>
 
-<button class="nav-btn" onclick="openPage('chat',this)">
+<button class="nav-btn"
+onclick="openPage('chat',this)">
 💬 Chat
 </button>
 
-<button class="nav-btn" onclick="openPage('music',this)">
+<button class="nav-btn"
+onclick="openPage('music',this)">
 🎵 Music
 </button>
 
@@ -493,7 +463,7 @@ Connecting...
 
 <div class="hero" id="home">
     <h1>BUZZY</h1>
-    <p>Fast. Social. Futuristic.</p>
+    <p>The next generation launcher.</p>
 </div>
 
 <!-- GAMES -->
@@ -502,13 +472,15 @@ Connecting...
 
 <div class="panel">
 
-<h1 style="margin-bottom:25px;">Games Hub</h1>
+<h1 style="margin-bottom:25px;">
+Games Hub
+</h1>
 
 <div class="grid">
 
 <div class="card">
 <h2>Krunker</h2>
-<p>Fast paced FPS shooter.</p>
+<p>FPS browser shooter.</p>
 
 <button class="launch"
 onclick="window.open('https://krunker.io')">
@@ -518,7 +490,7 @@ Launch
 
 <div class="card">
 <h2>Poki</h2>
-<p>Popular browser games.</p>
+<p>Popular web games.</p>
 
 <button class="launch"
 onclick="window.open('https://poki.com')">
@@ -536,23 +508,13 @@ Launch
 </button>
 </div>
 
-<div class="card">
-<h2>Agar.io</h2>
-<p>Grow your cell.</p>
-
-<button class="launch"
-onclick="window.open('https://agar.io')">
-Launch
-</button>
 </div>
 
 </div>
 
 </div>
 
-</div>
-
-<!-- BROWSER -->
+<!-- SEARCH -->
 
 <div class="page" id="browser">
 
@@ -617,7 +579,7 @@ Global Chat
 <div class="msgs" id="chatMsgs"></div>
 
 <input id="chatInput"
-placeholder="Send a message">
+placeholder="Send message">
 
 <button class="launch"
 onclick="sendChat()">
@@ -661,83 +623,90 @@ const db=firebase.database();
 
 let username="Guest";
 
-/* FAST LOADER */
+```html
+<!-- AUTH -->
 
-window.addEventListener("load",()=>{
+<div id="auth">
 
-const loader=document.getElementById("loader");
+<div class="auth-box">
 
-loader.style.opacity="0";
+<div class="auth-title">BUZZY</div>
 
-setTimeout(()=>{
-loader.remove();
-},250);
+<div class="auth-sub">
+Fast. Social. Futuristic.
+</div>
 
-});
+<input id="usernameInput" placeholder="Username">
 
-/* AUTH */
+<input id="passwordInput"
+type="password"
+placeholder="Password">
 
-function signup(){
+<button class="btn" onclick="signup()">
+Create Account
+</button>
 
-const email=
-document.getElementById("email").value;
+<br><br>
 
-const password=
-document.getElementById("password").value;
+<button class="btn" onclick="login()">
+Login
+</button>
 
-auth
-.createUserWithEmailAndPassword(
-email,
-password
-)
+</div>
 
-.then(()=>{
+</div>
 
-username=email.split("@")[0];
+<!-- SIDEBAR -->
 
-document.getElementById("auth")
-.style.display="none";
+<div class="sidebar" id="sidebar" style="display:none;">
 
-document.getElementById("onlineText")
-.innerText=username+" online";
+<div class="logo">BUZZY</div>
 
-})
+<div class="online" id="onlineText">
+Offline
+</div>
 
-.catch(e=>alert(e.message));
+<button class="nav-btn active"
+onclick="openPage('home',this)">
+🏠 Home
+</button>
 
-}
+<button class="nav-btn"
+onclick="openPage('games',this)">
+🎮 Games
+</button>
 
-function login(){
+<button class="nav-btn"
+onclick="openPage('browser',this)">
+🌐 Browse
+</button>
 
-const email=
-document.getElementById("email").value;
+<button class="nav-btn"
+onclick="openPage('ai',this)">
+🤖 AI
+</button>
 
-const password=
-document.getElementById("password").value;
+<button class="nav-btn"
+onclick="openPage('chat',this)">
+💬 Chat
+</button>
 
-auth
-.signInWithEmailAndPassword(
-email,
-password
-)
+<button class="nav-btn"
+onclick="openPage('music',this)">
+🎵 Music
+</button>
 
-.then(()=>{
+</div>
 
-username=email.split("@")[0];
+<!-- HOME -->
 
-document.getElementById("auth")
-.style.display="none";
+<div class="hero" id="home" style="display:none;">
+    <h1>BUZZY</h1>
+    <p>The next generation launcher.</p>
+</div>
+```
 
-document.getElementById("onlineText")
-.innerText=username+" online";
-
-})
-
-.catch(e=>alert(e.message));
-
-}
-
-/* PAGE SWITCH */
+/* PAGES */
 
 function openPage(id,btn){
 
@@ -780,7 +749,7 @@ document.getElementById("search").value;
 if(!q)return;
 
 window.open(
-"https://www.google.com/search?q="
+"https://google.com/search?q="
 +encodeURIComponent(q)
 );
 
@@ -806,14 +775,14 @@ msgs.innerHTML+=`
 
 input.value="";
 
-const thinking=
+const typing=
 document.createElement("div");
 
-thinking.className="msg other";
+typing.className="msg other";
 
-thinking.innerText="Thinking...";
+typing.innerText="Thinking...";
 
-msgs.appendChild(thinking);
+msgs.appendChild(typing);
 
 msgs.scrollTop=msgs.scrollHeight;
 
@@ -826,12 +795,13 @@ const res=await fetch(
 
 const data=await res.json();
 
-thinking.innerText=
+typing.innerText=
 data.message||"No response.";
 
 }catch{
 
-thinking.innerText="AI offline.";
+typing.innerText=
+"AI offline.";
 
 }
 
@@ -841,7 +811,7 @@ msgs.scrollTop=msgs.scrollHeight;
 
 /* CHAT */
 
-db.ref("buzzyXChat")
+db.ref("buzzyFastChat")
 .limitToLast(50)
 .on("child_added",snap=>{
 
@@ -870,7 +840,7 @@ const msg=input.value.trim();
 
 if(!msg)return;
 
-db.ref("buzzyXChat").push({
+db.ref("buzzyFastChat").push({
 
 user:username,
 msg,
