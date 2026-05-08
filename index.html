@@ -1,4 +1,4 @@
-```html id="k63x3m"
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,298 +8,322 @@
 <title>Buzzy OS X</title>
 
 <link rel="preconnect" href="https://www.gstatic.com">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 
 <script defer src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
 
 <style>
 
 :root{
-    --bg:#070b14;
-    --panel:rgba(20,24,35,.78);
-    --border:rgba(255,255,255,.06);
-    --text:#f3f4f6;
-    --muted:#9ca3af;
+--bg:#070b14;
+--panel:rgba(18,22,32,.78);
+--border:rgba(255,255,255,.06);
+--text:#f3f4f6;
+--muted:#94a3b8;
+--accent:#ffffff;
 }
 
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
 
-body,html{
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    font-family:Inter,sans-serif;
-    background:
-    radial-gradient(circle at top,#2b354d 0%,#070b14 65%);
-    color:var(--text);
-}
-
-/* FAST ANIMS */
-
-button,
-.panel,
-.nav-btn,
-.card,
-.msg{
-    transition:.18s;
+html,body{
+width:100%;
+height:100%;
+overflow:hidden;
+font-family:Inter,sans-serif;
+background:
+radial-gradient(circle at top,#24304b 0%,#070b14 65%);
+color:var(--text);
 }
 
 /* BACKGROUND */
 
 .glow{
-    position:fixed;
-    border-radius:50%;
-    filter:blur(120px);
-    opacity:.16;
-    z-index:-1;
+position:fixed;
+border-radius:50%;
+filter:blur(120px);
+opacity:.16;
+pointer-events:none;
+z-index:-1;
 }
 
 .g1{
-    width:400px;
-    height:400px;
-    background:#4462ff;
-    top:-120px;
-    right:-120px;
+width:450px;
+height:450px;
+background:#4462ff;
+top:-150px;
+right:-150px;
 }
 
 .g2{
-    width:350px;
-    height:350px;
-    background:white;
-    bottom:-150px;
-    left:-120px;
+width:350px;
+height:350px;
+background:#ffffff;
+bottom:-120px;
+left:-120px;
 }
 
 /* AUTH */
 
 #auth{
-    position:fixed;
-    inset:0;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    z-index:999;
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
 }
 
 .auth-box{
-    width:min(92vw,420px);
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:30px;
-    padding:35px;
-    backdrop-filter:blur(10px);
+width:min(92vw,430px);
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:32px;
+padding:35px;
+backdrop-filter:blur(10px);
 }
 
 .auth-title{
-    font-size:58px;
-    font-weight:900;
-    margin-bottom:10px;
+font-size:60px;
+font-weight:900;
+margin-bottom:10px;
 }
 
 .auth-sub{
-    color:var(--muted);
-    margin-bottom:25px;
+color:var(--muted);
+margin-bottom:25px;
 }
 
 input{
-    width:100%;
-    padding:15px;
-    border:none;
-    outline:none;
-    border-radius:16px;
-    margin-bottom:14px;
-    background:#111827;
-    color:white;
-    border:1px solid rgba(255,255,255,.04);
+width:100%;
+padding:15px;
+border:none;
+outline:none;
+border-radius:18px;
+margin-bottom:14px;
+background:#111827;
+color:white;
+border:1px solid rgba(255,255,255,.04);
 }
 
 .btn{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:16px;
-    background:white;
-    color:black;
-    font-weight:800;
-    cursor:pointer;
+width:100%;
+padding:15px;
+border:none;
+border-radius:18px;
+background:white;
+color:black;
+font-weight:800;
+cursor:pointer;
+transition:.18s;
 }
 
 .btn:hover{
-    transform:translateY(-2px);
+transform:translateY(-2px);
 }
 
 /* SIDEBAR */
 
 .sidebar{
-    position:fixed;
-    top:50%;
-    left:18px;
-    transform:translateY(-50%);
-    width:250px;
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:30px;
-    padding:18px;
-    backdrop-filter:blur(10px);
-    z-index:100;
+position:fixed;
+top:50%;
+left:18px;
+transform:translateY(-50%);
+width:260px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:32px;
+padding:18px;
+backdrop-filter:blur(10px);
+display:none;
+z-index:100;
 }
 
 .logo{
-    font-size:30px;
-    font-weight:900;
-    margin-bottom:18px;
+font-size:34px;
+font-weight:900;
+margin-bottom:18px;
 }
 
-.online{
-    background:rgba(255,255,255,.06);
-    padding:12px;
-    border-radius:15px;
-    margin-bottom:18px;
-    font-size:14px;
+.profile{
+background:rgba(255,255,255,.05);
+padding:14px;
+border-radius:18px;
+margin-bottom:18px;
+}
+
+.profile-user{
+font-weight:700;
+}
+
+.profile-status{
+font-size:13px;
+color:#4ade80;
+margin-top:5px;
 }
 
 .nav-btn{
-    width:100%;
-    padding:16px;
-    border:none;
-    border-radius:18px;
-    margin-bottom:10px;
-    background:transparent;
-    color:white;
-    text-align:left;
-    font-size:15px;
-    cursor:pointer;
+width:100%;
+padding:16px;
+border:none;
+background:transparent;
+color:white;
+text-align:left;
+border-radius:18px;
+margin-bottom:10px;
+cursor:pointer;
+transition:.18s;
+font-size:15px;
 }
 
 .nav-btn:hover{
-    background:rgba(255,255,255,.06);
+background:rgba(255,255,255,.06);
 }
 
 .active{
-    background:rgba(255,255,255,.1);
+background:rgba(255,255,255,.1);
 }
 
 /* HERO */
 
 .hero{
-    position:absolute;
-    top:50%;
-    left:58%;
-    transform:translate(-50%,-50%);
-    text-align:center;
-    width:min(90vw,900px);
+position:absolute;
+top:50%;
+left:58%;
+transform:translate(-50%,-50%);
+text-align:center;
+width:min(90vw,900px);
+display:none;
 }
 
 .hero h1{
-    font-size:clamp(80px,11vw,210px);
-    font-weight:900;
-    letter-spacing:-8px;
-    line-height:.9;
+font-size:clamp(80px,11vw,220px);
+font-weight:900;
+letter-spacing:-8px;
+line-height:.9;
 }
 
 .hero p{
-    font-size:clamp(18px,2vw,28px);
-    color:var(--muted);
-    margin-top:20px;
+font-size:clamp(18px,2vw,28px);
+color:var(--muted);
+margin-top:20px;
 }
 
-/* PAGES */
+/* PAGE */
 
 .page{
-    position:absolute;
-    inset:0;
-    display:none;
-    overflow:auto;
-    padding-left:310px;
-    padding-top:35px;
-    padding-bottom:40px;
+position:absolute;
+inset:0;
+padding-left:320px;
+padding-top:35px;
+padding-bottom:40px;
+overflow:auto;
+display:none;
 }
 
 .active-page{
-    display:block;
+display:block;
 }
 
 .panel{
-    width:min(92vw,1200px);
-    margin:auto;
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:30px;
-    padding:25px;
-    backdrop-filter:blur(10px);
+width:min(92vw,1200px);
+margin:auto;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:32px;
+padding:25px;
+backdrop-filter:blur(10px);
 }
 
 /* GRID */
 
 .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
-    gap:20px;
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+gap:20px;
 }
 
 .card{
-    background:rgba(255,255,255,.04);
-    border-radius:24px;
-    padding:22px;
-    border:1px solid rgba(255,255,255,.05);
+background:rgba(255,255,255,.04);
+border-radius:24px;
+padding:22px;
+border:1px solid rgba(255,255,255,.05);
+transition:.18s;
 }
 
 .card:hover{
-    transform:translateY(-5px);
+transform:translateY(-5px);
 }
 
 .launch{
-    margin-top:18px;
-    width:100%;
-    padding:13px;
-    border:none;
-    border-radius:14px;
-    background:white;
-    color:black;
-    font-weight:800;
-    cursor:pointer;
+margin-top:18px;
+width:100%;
+padding:13px;
+border:none;
+border-radius:14px;
+background:white;
+color:black;
+font-weight:800;
+cursor:pointer;
 }
 
 /* CHAT */
 
 .msgs{
-    height:60vh;
-    overflow:auto;
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-    margin-bottom:18px;
+height:60vh;
+overflow:auto;
+display:flex;
+flex-direction:column;
+gap:14px;
+margin-bottom:18px;
 }
 
 .msg{
-    max-width:75%;
-    padding:15px 18px;
-    border-radius:18px;
+max-width:75%;
+padding:15px 18px;
+border-radius:18px;
 }
 
 .me{
-    align-self:flex-end;
-    background:white;
-    color:black;
+align-self:flex-end;
+background:white;
+color:black;
 }
 
 .other{
-    background:#161d2d;
+background:#161d2d;
 }
 
-/* MUSIC */
+/* FRIENDS */
+
+.friend{
+background:rgba(255,255,255,.04);
+padding:14px;
+border-radius:16px;
+margin-bottom:10px;
+}
+
+/* BROWSER */
+
+.browser-bar{
+display:flex;
+gap:12px;
+margin-bottom:18px;
+}
+
+.browser-bar input{
+margin:0;
+}
 
 iframe{
-    width:100%;
-    height:500px;
-    border:none;
-    border-radius:22px;
+width:100%;
+height:70vh;
+border:none;
+border-radius:22px;
+background:white;
 }
 
 /* MOBILE */
@@ -307,25 +331,25 @@ iframe{
 @media(max-width:900px){
 
 .sidebar{
-    width:90px;
+width:90px;
 }
 
 .logo,
-.online{
-    display:none;
+.profile{
+display:none;
 }
 
 .nav-btn{
-    text-align:center;
-    font-size:0;
+font-size:0;
+text-align:center;
 }
 
 .page{
-    padding-left:110px;
+padding-left:110px;
 }
 
 .hero{
-    left:56%;
+left:56%;
 }
 
 }
@@ -333,44 +357,44 @@ iframe{
 @media(max-width:650px){
 
 .sidebar{
-    width:95%;
-    height:80px;
-    bottom:10px;
-    top:auto;
-    left:50%;
-    transform:translateX(-50%);
-    display:flex;
-    align-items:center;
-    justify-content:space-around;
-    border-radius:28px;
+width:95%;
+height:82px;
+left:50%;
+top:auto;
+bottom:10px;
+transform:translateX(-50%);
+display:flex !important;
+align-items:center;
+justify-content:space-around;
+border-radius:28px;
 }
 
 .nav-btn{
-    margin:0;
-    padding:10px;
+margin:0;
+padding:10px;
 }
 
 .page{
-    padding-left:0;
-    padding-bottom:110px;
-    padding-top:20px;
+padding-left:0;
+padding-bottom:120px;
+padding-top:20px;
 }
 
 .hero{
-    left:50%;
-    width:95%;
+left:50%;
+width:95%;
 }
 
 .hero h1{
-    font-size:70px;
+font-size:70px;
 }
 
 .panel{
-    width:95%;
+width:95%;
 }
 
 iframe{
-    height:250px;
+height:300px;
 }
 
 }
@@ -379,8 +403,6 @@ iframe{
 </head>
 
 <body>
-
-<!-- BG -->
 
 <div class="glow g1"></div>
 <div class="glow g2"></div>
@@ -394,12 +416,12 @@ iframe{
 <div class="auth-title">BUZZY</div>
 
 <div class="auth-sub">
-Fast. Social. Futuristic.
+The future social launcher.
 </div>
 
-<input id="email" placeholder="Email">
+<input id="usernameInput" placeholder="Username">
 
-<input id="password"
+<input id="passwordInput"
 type="password"
 placeholder="Password">
 
@@ -419,12 +441,20 @@ Login
 
 <!-- SIDEBAR -->
 
-<div class="sidebar">
+<div class="sidebar" id="sidebar">
 
 <div class="logo">BUZZY</div>
 
-<div class="online" id="onlineText">
-Offline
+<div class="profile">
+
+<div class="profile-user" id="profileUser">
+Guest
+</div>
+
+<div class="profile-status">
+● Online
+</div>
+
 </div>
 
 <button class="nav-btn active"
@@ -453,8 +483,13 @@ onclick="openPage('chat',this)">
 </button>
 
 <button class="nav-btn"
-onclick="openPage('music',this)">
-🎵 Music
+onclick="openPage('friends',this)">
+👥 Friends
+</button>
+
+<button class="nav-btn"
+onclick="openPage('settings',this)">
+⚙ Settings
 </button>
 
 </div>
@@ -462,8 +497,13 @@ onclick="openPage('music',this)">
 <!-- HOME -->
 
 <div class="hero" id="home">
-    <h1>BUZZY</h1>
-    <p>The next generation launcher.</p>
+
+<h1>BUZZY</h1>
+
+<p>
+Fast. Social. Futuristic.
+</p>
+
 </div>
 
 <!-- GAMES -->
@@ -480,7 +520,7 @@ Games Hub
 
 <div class="card">
 <h2>Krunker</h2>
-<p>FPS browser shooter.</p>
+<p>Fast FPS browser game.</p>
 
 <button class="launch"
 onclick="window.open('https://krunker.io')">
@@ -490,7 +530,7 @@ Launch
 
 <div class="card">
 <h2>Poki</h2>
-<p>Popular web games.</p>
+<p>Popular browser games.</p>
 
 <button class="launch"
 onclick="window.open('https://poki.com')">
@@ -508,29 +548,48 @@ Launch
 </button>
 </div>
 
+<div class="card">
+<h2>Agar.io</h2>
+<p>Grow your cell.</p>
+
+<button class="launch"
+onclick="window.open('https://agar.io')">
+Launch
+</button>
 </div>
 
 </div>
 
 </div>
 
-<!-- SEARCH -->
+</div>
+
+<!-- BROWSER -->
 
 <div class="page" id="browser">
 
 <div class="panel">
 
 <h1 style="margin-bottom:20px;">
-Search
+Browser
 </h1>
 
-<input id="search"
-placeholder="Search anything...">
+<div class="browser-bar">
+
+<input id="browserInput"
+placeholder="Search or URL">
 
 <button class="launch"
-onclick="searchWeb()">
-Search
+style="width:160px;margin:0;"
+onclick="openBrowser()">
+Go
 </button>
+
+</div>
+
+<iframe id="browserFrame"
+src="https://example.com">
+</iframe>
 
 </div>
 
@@ -590,20 +649,54 @@ Send
 
 </div>
 
-<!-- MUSIC -->
+<!-- FRIENDS -->
 
-<div class="page" id="music">
+<div class="page" id="friends">
 
 <div class="panel">
 
 <h1 style="margin-bottom:20px;">
-Music
+Friends & Groups
 </h1>
 
-<iframe
-loading="lazy"
-src="https://www.youtube.com/embed/jfKfPfyJRdk">
-</iframe>
+<div class="friend">
+👤 Add Friends Coming Soon
+</div>
+
+<div class="friend">
+👥 Group Chats Coming Soon
+</div>
+
+<div class="friend">
+🔔 Notifications System
+</div>
+
+</div>
+
+</div>
+
+<!-- SETTINGS -->
+
+<div class="page" id="settings">
+
+<div class="panel">
+
+<h1 style="margin-bottom:20px;">
+Settings
+</h1>
+
+<div class="friend">
+Username: <span id="settingsUser">Guest</span>
+</div>
+
+<div class="friend">
+Theme: Vapor Dark
+</div>
+
+<button class="launch"
+onclick="logout()">
+Logout
+</button>
 
 </div>
 
@@ -618,95 +711,101 @@ databaseURL:
 
 firebase.initializeApp(firebaseConfig);
 
-const auth=firebase.auth();
 const db=firebase.database();
 
 let username="Guest";
 
-```html
-<!-- AUTH -->
+/* SIGNUP */
 
-<div id="auth">
+function signup(){
 
-<div class="auth-box">
+const user=
+document.getElementById("usernameInput")
+.value.trim();
 
-<div class="auth-title">BUZZY</div>
+const pass=
+document.getElementById("passwordInput")
+.value;
 
-<div class="auth-sub">
-Fast. Social. Futuristic.
-</div>
+if(!user || !pass){
+alert("Missing fields");
+return;
+}
 
-<input id="usernameInput" placeholder="Username">
+if(localStorage.getItem("buzzy_"+user)){
+alert("Username exists");
+return;
+}
 
-<input id="passwordInput"
-type="password"
-placeholder="Password">
+localStorage.setItem(
+"buzzy_"+user,
+pass
+);
 
-<button class="btn" onclick="signup()">
-Create Account
-</button>
+username=user;
 
-<br><br>
+finishLogin();
 
-<button class="btn" onclick="login()">
-Login
-</button>
+}
 
-</div>
+/* LOGIN */
 
-</div>
+function login(){
 
-<!-- SIDEBAR -->
+const user=
+document.getElementById("usernameInput")
+.value.trim();
 
-<div class="sidebar" id="sidebar" style="display:none;">
+const pass=
+document.getElementById("passwordInput")
+.value;
 
-<div class="logo">BUZZY</div>
+const saved=
+localStorage.getItem(
+"buzzy_"+user
+);
 
-<div class="online" id="onlineText">
-Offline
-</div>
+if(saved!==pass){
+alert("Wrong login");
+return;
+}
 
-<button class="nav-btn active"
-onclick="openPage('home',this)">
-🏠 Home
-</button>
+username=user;
 
-<button class="nav-btn"
-onclick="openPage('games',this)">
-🎮 Games
-</button>
+finishLogin();
 
-<button class="nav-btn"
-onclick="openPage('browser',this)">
-🌐 Browse
-</button>
+}
 
-<button class="nav-btn"
-onclick="openPage('ai',this)">
-🤖 AI
-</button>
+/* FINISH LOGIN */
 
-<button class="nav-btn"
-onclick="openPage('chat',this)">
-💬 Chat
-</button>
+function finishLogin(){
 
-<button class="nav-btn"
-onclick="openPage('music',this)">
-🎵 Music
-</button>
+document.getElementById("auth")
+.style.display="none";
 
-</div>
+document.getElementById("sidebar")
+.style.display="block";
 
-<!-- HOME -->
+document.getElementById("home")
+.style.display="block";
 
-<div class="hero" id="home" style="display:none;">
-    <h1>BUZZY</h1>
-    <p>The next generation launcher.</p>
-</div>
-```
+document.getElementById("profileUser")
+.innerText=username;
 
-/* PAGES */
+document.getElementById("settingsUser")
+.innerText=username;
+
+}
+
+/* LOGOUT */
+
+function logout(){
+
+location.reload();
+
+}
+
+/* PAGE SWITCH */
 
 function openPage(id,btn){
 
@@ -739,19 +838,31 @@ btn.classList.add("active");
 
 }
 
-/* SEARCH */
+/* BROWSER */
 
-function searchWeb(){
+function openBrowser(){
 
-let q=
-document.getElementById("search").value;
+let val=
+document.getElementById("browserInput")
+.value.trim();
 
-if(!q)return;
+if(!val)return;
 
-window.open(
-"https://google.com/search?q="
-+encodeURIComponent(q)
-);
+if(
+!val.startsWith("http") &&
+val.includes(".")
+){
+val="https://"+val;
+}
+
+if(!val.includes(".")){
+val=
+"https://www.google.com/search?q="
++encodeURIComponent(val);
+}
+
+document.getElementById("browserFrame")
+.src=val;
 
 }
 
@@ -811,7 +922,7 @@ msgs.scrollTop=msgs.scrollHeight;
 
 /* CHAT */
 
-db.ref("buzzyFastChat")
+db.ref("buzzyUltraChat")
 .limitToLast(50)
 .on("child_added",snap=>{
 
@@ -840,7 +951,7 @@ const msg=input.value.trim();
 
 if(!msg)return;
 
-db.ref("buzzyFastChat").push({
+db.ref("buzzyUltraChat").push({
 
 user:username,
 msg,
@@ -864,6 +975,10 @@ sendChat();
 
 if(document.activeElement.id==="aiInput"){
 askAI();
+}
+
+if(document.activeElement.id==="browserInput"){
+openBrowser();
 }
 
 }
